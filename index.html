@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLIMA Coffee — Roasted the week you order</title>
+  <meta name="description" content="Specialty Kenyan coffee, roasted to order and at your door in 48 hours. Smooth, chocolatey and never bitter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Reusable SVG: coffee bag + icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bagShade" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".18"/>
+      <stop offset=".18" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+  </defs>
+  <symbol id="bag" viewBox="0 0 220 320">
+    <path d="M30 22 L190 22 L198 300 Q198 312 186 312 L34 312 Q22 312 22 300 Z" fill="var(--bag, #d9623b)"/>
+    <rect x="30" y="10" width="160" height="22" rx="3" fill="var(--bag, #d9623b)"/>
+    <rect x="30" y="10" width="160" height="22" rx="3" fill="#000" opacity=".12"/>
+    <path d="M34 40 H186" stroke="#000" stroke-opacity=".12" stroke-width="2" stroke-dasharray="3 4"/>
+    <path d="M30 22 L190 22 L198 300 Q198 312 186 312 L34 312 Q22 312 22 300 Z" fill="url(#bagShade)"/>
+    <path d="M58 300 V150 a52 52 0 0 1 104 0 V300 Z" fill="#f6ecd9"/>
+    <g stroke="#c9862a" stroke-width="2.4" stroke-linecap="round">
+      <path d="M110 128 v-14"/><path d="M92 132 l-7 -11"/><path d="M128 132 l7 -11"/>
+      <path d="M78 142 l-11 -6"/><path d="M142 142 l11 -6"/>
+    </g>
+    <path d="M86 156 a24 24 0 0 1 48 0 Z" fill="#e9a93a"/>
+    <path d="M76 157 H144" stroke="#4a2c1a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M82 166 l16 -8 l12 6 l14 -9 l16 11" fill="none" stroke="#4a2c1a" stroke-width="2.2" stroke-linejoin="round"/>
+    <text x="110" y="205" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#3b2316" letter-spacing="1">MLIMA</text>
+    <text x="110" y="228" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="700" fill="#3b2316" letter-spacing="1.6" class="bag-name">SUNRISE BLEND</text>
+    <text x="110" y="243" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7" fill="#7a5a44" letter-spacing="1">WHOLE BEAN · 340 G</text>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .8 1.5 1.5 2 2.5 2C11 7.5 11 5 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14zm0 0l8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3m4-3v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12L4 7.5M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M5 20h14l-2-11H7L5 20zm4-11a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z" fill="currentColor"/></symbol>
+  <symbol id="bean" viewBox="0 0 20 28"><ellipse cx="10" cy="14" rx="9" ry="13" fill="#4a2a17"/><ellipse cx="10" cy="14" rx="9" ry="13" fill="url(#bagShade)"/><path d="M10 2c-3 6 3 18 0 24" fill="none" stroke="#24130a" stroke-width="1.6"/></symbol>
+</svg>
+
+<!-- Announcement -->
+<div class="announce">
+  <div class="announce__track">
+    <span>Free delivery over KES 3,000</span><i></i>
+    <span>Roasted to order, shipped in 48 hours</span><i></i>
+    <span>15% off your first subscription</span><i></i>
+    <span class="announce__count">Next roast: <b id="roastCountdown">—</b></span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#" class="logo" aria-label="MLIMA home"><span class="logo__dot"></span>MLIMA</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#shop" class="is-active">Shop coffee</a>
+      <a href="#subscribe">Subscribe</a>
+      <a href="#brew">Brew guides</a>
+      <a href="#roastery">Our roastery</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <button class="cart-btn" id="openCart"><svg><use href="#i-bag"/></svg>Cart · <span id="cartCount">0</span></button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <span class="pill"><i></i>New roast · Sunrise Blend</span>
+      <h1 class="hero__title">Coffee worth <span class="hl hl--orange">getting up</span> for.</h1>
+      <p class="hero__lead">Kenyan specialty beans, roasted the week you order and at your door in 48 hours. Smooth, chocolatey and never bitter.</p>
+      <div class="hero__ctas">
+        <a href="#shop" class="btn btn--dark">Shop Sunrise Blend · KES 1,550 <span class="btn__arrow"><svg><use href="#i-arrow"/></svg></span></a>
+        <button class="btn btn--ghost" data-open-quiz>Take the taste quiz</button>
+      </div>
+      <div class="hero__stats">
+        <div><strong>48 h</strong><span>from roaster to your door</span></div>
+        <div><strong>100%</strong><span>specialty-grade arabica</span></div>
+        <div><strong>4.9 <svg class="star"><use href="#i-star"/></svg></strong><span>from 2,140 verified buyers</span></div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 140 140"><defs><path id="circ" d="M70,70 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+          <text font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#fff"><textPath href="#circ">ROASTED TO ORDER · ROASTED TO ORDER ·</textPath></text></svg>
+        <b>FRESH</b>
+      </div>
+      <div class="arch">
+        <div class="photo-bag">
+          <img src="images/mlima-bag.jpg" alt="MLIMA Sunrise Blend 340 g bag beside a cup of black coffee" fetchpriority="high" />
+        </div>
+      </div>
+      <div class="float-card tastes">
+        <h4>Tastes like</h4>
+        <span class="chip">🍫 Cocoa</span>
+        <span class="chip">🍮 Caramel</span>
+        <span class="chip">🍊 Orange zest</span>
+      </div>
+      <a href="#shop" class="float-card mini-product">
+        <div class="photo-bag mini-product__img"><img src="images/mlima-bag.jpg" alt="" /></div>
+        <span><b>Sunrise Blend</b><small>Whole bean · 340 g</small></span>
+        <strong>KES 1,550</strong>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Fresh roasted</span><i></i><span>Small batch</span><i></i><span>Direct from farms</span><i></i><span>Never bitter</span><i></i>
+    <span>Fresh roasted</span><i></i><span>Small batch</span><i></i><span>Direct from farms</span><i></i><span>Never bitter</span><i></i>
+  </div>
+</div>
+
+<!-- BENEFITS BENTO -->
+<section class="section">
+  <div class="wrap bento">
+    <article class="card card--photo reveal">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80" alt="Latte with leaf art on a linen cloth" loading="lazy" />
+      <div class="card--photo__body">
+        <span class="tag tag--mustard">In the cup</span>
+        <h3>Smooth enough to drink black.</h3>
+        <p>Sweet, round and low in acidity. Great with milk too.</p>
+      </div>
+    </article>
+    <article class="card card--mustard reveal">
+      <svg class="card__icon"><use href="#i-flame"/></svg>
+      <div class="big">48h</div>
+      <h4>Roast to door</h4>
+      <p>Every bag carries its roast date.</p>
+    </article>
+    <article class="card card--green reveal">
+      <div class="card__row"><h4>Medium roast</h4><svg class="card__icon"><use href="#i-leaf"/></svg></div>
+      <div class="roast-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="roast-meter__labels"><span>Light</span><span>Dark</span></div>
+      <p>Balanced body, bright finish.</p>
+    </article>
+    <article class="card card--cream reveal">
+      <div class="card__row"><h4>Brews any way</h4><svg class="card__icon card__icon--orange"><use href="#i-cup"/></svg></div>
+      <div class="chips">
+        <span class="chip chip--sand">Espresso</span><span class="chip chip--sand">Pour-over</span><span class="chip chip--sand">French press</span><span class="chip chip--sand">Moka pot</span><span class="chip chip--sand">Cold brew</span>
+      </div>
+    </article>
+    <article class="card card--dark reveal">
+      <svg class="card__icon card__icon--mustard"><use href="#i-shield"/></svg>
+      <div class="big big--mustard">30</div>
+      <h4>Day taste guarantee</h4>
+      <p>Don't love it? It's on us.</p>
+    </article>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag tag--dark">How it works</span>
+        <h2>From roaster to cup<br/>in <span class="hl hl--mustard">three steps.</span></h2>
+      </div>
+      <p class="muted">No dusty supermarket shelves. Your coffee is roasted after you order it, not months before.</p>
+    </div>
+    <div class="steps">
+      <article class="step step--mustard reveal">
+        <span class="step__icon"><svg><use href="#i-cup"/></svg></span><span class="step__num">01</span>
+        <h3>Pick your blend</h3><p>Choose your roast, grind and bag size.</p>
+      </article>
+      <article class="step step--orange reveal">
+        <span class="step__icon"><svg><use href="#i-flame"/></svg></span><span class="step__num">02</span>
+        <h3>We roast it fresh</h3><p>Small batches, roasted the week you order.</p>
+      </article>
+      <article class="step step--green reveal">
+        <span class="step__icon"><svg><use href="#i-box"/></svg></span><span class="step__num">03</span>
+        <h3>At your door in 48h</h3><p>Free delivery over KES 3,000. Skip or cancel any time.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ROASTERY -->
+<section class="roastery" id="roastery">
+  <div class="roastery__img">
+    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1100&q=80" alt="Freshly roasted coffee beans" loading="lazy" />
+  </div>
+  <div class="roastery__copy">
+    <span class="tag tag--mustard">Our roastery</span>
+    <h2>Roasted by people,<br/>not production lines.</h2>
+    <p>Every batch is roasted by hand in a small drum roaster in Nairobi, cooled, rested and packed the same week it ships. We buy straight from three family farms on the slopes of Mt. Kenya.</p>
+    <div class="facts">
+      <div><strong data-count="12">12</strong><strong class="unit"> kg</strong><span>batches, never bigger</span></div>
+      <div><strong data-count="3">3</strong><strong class="unit"> farms</strong><span>we buy from directly</span></div>
+      <div><strong>Roast date</strong><span>printed on every bag</span></div>
+      <div><strong data-count="0">0</strong><span>months on a shelf</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section">
+  <div class="wrap compare">
+    <div class="compare__copy">
+      <span class="pill"><i></i>The difference</span>
+      <h2>Fresh beats <span class="hl hl--orange">shelf-old.</span></h2>
+      <p class="muted">Coffee tastes best in the first weeks after roasting. That's the whole idea.</p>
+    </div>
+    <div class="table reveal" role="table">
+      <div class="table__row table__head" role="row"><span></span><span class="col-us">● MLIMA</span><span>Supermarket coffee</span></div>
+      <div class="table__row" role="row"><span>Roasted</span><span class="col-us"><svg><use href="#i-check"/></svg>The week you order</span><span class="col-them"><svg><use href="#i-x"/></svg>Months ago</span></div>
+      <div class="table__row" role="row"><span>Beans</span><span class="col-us"><svg><use href="#i-check"/></svg>100% specialty arabica</span><span class="col-them"><svg><use href="#i-x"/></svg>Unknown blend</span></div>
+      <div class="table__row" role="row"><span>Sourcing</span><span class="col-us"><svg><use href="#i-check"/></svg>Direct from 3 farms</span><span class="col-them"><svg><use href="#i-x"/></svg>Commodity market</span></div>
+      <div class="table__row" role="row"><span>On the bag</span><span class="col-us"><svg><use href="#i-check"/></svg>Exact roast date</span><span class="col-them"><svg><use href="#i-x"/></svg>Best-before only</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section section--sand">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>People who switched<br/>don't <span class="hl hl--orange">go back.</span></h2>
+      <div class="rating"><strong>4.9</strong><span><span class="stars">★★★★★</span><br/>2,140 verified reviews</span></div>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal">
+        <span class="stars">★★★★★</span>
+        <blockquote>"I stopped adding sugar. It's that smooth."</blockquote>
+        <figcaption><span class="avatar" style="background:#f0b83a">W</span><span><b>Wanjiru K.</b><small>Pour-over · Subscriber</small></span><em>Verified</em></figcaption>
+      </figure>
+      <figure class="review review--dark reveal">
+        <span class="stars">★★★★★</span>
+        <blockquote>"You can smell the difference the second you open the bag."</blockquote>
+        <figcaption><span class="avatar" style="background:#e0633a">B</span><span><b>Brian O.</b><small>Espresso · Subscriber</small></span><em>Verified</em></figcaption>
+      </figure>
+      <figure class="review reveal">
+        <span class="stars">★★★★★</span>
+        <blockquote>"Ordered Monday, brewing Wednesday. Roast date was two days old."</blockquote>
+        <figcaption><span class="avatar" style="background:#b9d3bf">A</span><span><b>Amina H.</b><small>French press</small></span><em>Verified</em></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- BREW GUIDE -->
+<section class="section" id="brew">
+  <div class="wrap brew">
+    <div class="brew__img reveal">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Cup of coffee on a table" loading="lazy" />
+      <span class="tag tag--dark">Brew guide</span>
+    </div>
+    <div class="brew__copy">
+      <span class="pill"><i></i>Brew it right</span>
+      <h2>A perfect cup in <span class="hl hl--mustard" id="brewTime">3 minutes.</span></h2>
+      <p class="muted">Every bag comes with a simple recipe card. No barista skills needed.</p>
+      <div class="recipe">
+        <div><svg><use href="#i-scale"/></svg><strong id="r-coffee">18 g</strong><span>Coffee</span></div>
+        <div><svg><use href="#i-drop"/></svg><strong id="r-water">300 ml</strong><span>Water</span></div>
+        <div><svg><use href="#i-temp"/></svg><strong id="r-temp">94°C</strong><span>Temperature</span></div>
+        <div><svg><use href="#i-clock"/></svg><strong id="r-time">3:00</strong><span>Brew time</span></div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" data-brew="pour">Pour-over</button>
+        <button class="tab" data-brew="espresso">Espresso</button>
+        <button class="tab" data-brew="press">French press</button>
+        <button class="tab" data-brew="cold">Cold brew</button>
+      </div>
+      <p class="brew__tip" id="brewTip">Bloom with 50 ml for 30 seconds, then pour slowly in circles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE BANNER -->
+<section class="wrap" id="subscribe">
+  <div class="sub-banner reveal">
+    <div class="sub-banner__copy">
+      <span class="tag tag--dark">● Subscribe &amp; save 15%</span>
+      <h2>Never run out of good coffee again.</h2>
+      <ul>
+        <li><svg><use href="#i-check"/></svg>Fresh every 2 or 4 weeks</li>
+        <li><svg><use href="#i-check"/></svg>Skip or cancel any time</li>
+        <li><svg><use href="#i-check"/></svg>Free delivery</li>
+      </ul>
+      <a href="#shop" class="btn btn--dark" data-pick-sub>Start my subscription <span class="btn__arrow"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <div class="sub-banner__visual">
+      <div class="photo-bag"><img src="images/mlima-bag.jpg" alt="MLIMA Sunrise Blend bag" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="section" id="shop">
+  <div class="wrap product">
+    <div class="gallery">
+      <div class="gallery__thumbs">
+        <button class="thumb is-active" data-view="bag" aria-label="Bag front"><div class="photo-bag"><img src="images/mlima-bag.jpg" alt="" /></div></button>
+        <button class="thumb" data-view="img" data-src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80" aria-label="Latte"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=200&q=60" alt="" loading="lazy"/></button>
+        <button class="thumb" data-view="img" data-src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1000&q=80" aria-label="Beans"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=200&q=60" alt="" loading="lazy"/></button>
+        <button class="thumb" data-view="img" data-src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" aria-label="Cup"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=200&q=60" alt="" loading="lazy"/></button>
+      </div>
+      <div class="gallery__main">
+        <span class="tag tag--dark gallery__badge">● Bestseller</span>
+        <div class="photo-bag gallery__bag" id="galleryBag"><img src="images/mlima-bag.jpg" alt="MLIMA Sunrise Blend 340 g whole bean bag" /></div>
+        <img class="gallery__img" id="galleryImg" alt="Sunrise Blend coffee" hidden />
+        <div class="gallery__note">
+          <span><b>Roasted this week</b><small>Roast date on the bag</small></span>
+          <span class="right"><b>Ships in 48h</b><small>Free over KES 3,000</small></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="buy">
+      <div class="buy__rating"><span class="stars">★★★★★</span> 4.9 · 2,140 verified reviews</div>
+      <h2>Sunrise Blend</h2>
+      <p class="muted">A smooth medium roast from Nyeri and Kirinyaga, with notes of cocoa, caramel and orange zest.</p>
+      <div class="chips">
+        <span class="chip chip--sand">🍫 Cocoa</span><span class="chip chip--sand">🍮 Caramel</span><span class="chip chip--sand">🍊 Orange zest</span><span class="chip chip--sand">Medium roast</span>
+      </div>
+
+      <div class="opt">
+        <div class="opt__head"><label>Grind</label><small>Not sure? Whole bean stays fresh longest</small></div>
+        <div class="seg" data-opt="grind">
+          <button class="is-active" data-val="Whole bean">Whole bean</button>
+          <button data-val="Espresso">Espresso</button>
+          <button data-val="Filter">Filter</button>
+          <button data-val="French press">French press</button>
+        </div>
+      </div>
+      <div class="opt">
+        <div class="opt__head"><label>Size</label></div>
+        <div class="seg seg--3" data-opt="size">
+          <button data-val="250 g" data-price="1200">250 g</button>
+          <button class="is-active" data-val="340 g" data-price="1550">340 g</button>
+          <button data-val="1 kg" data-price="3900">1 kg · best value</button>
+        </div>
+      </div>
+      <div class="opt">
+        <div class="opt__head"><label>How often?</label></div>
+        <label class="plan is-active">
+          <input type="radio" name="plan" value="sub" checked />
+          <span class="plan__radio"></span>
+          <span class="plan__text"><b>Subscribe &amp; save 15%</b><small>Every <select id="freq"><option>2 weeks</option><option>4 weeks</option></select> · skip or cancel any time</small></span>
+          <span class="plan__price"><s id="subWas">KES 1,550</s><strong id="subPrice">KES 1,318</strong></span>
+          <em class="plan__flag">Most popular</em>
+        </label>
+        <label class="plan">
+          <input type="radio" name="plan" value="once" />
+          <span class="plan__radio"></span>
+          <span class="plan__text"><b>One-time purchase</b></span>
+          <span class="plan__price"><strong id="oncePrice">KES 1,550</strong></span>
+        </label>
+      </div>
+
+      <div class="qty-row">
+        <div class="qty"><button id="qtyMinus" aria-label="Less"><svg><use href="#i-minus"/></svg></button><span id="qty">1</span><button id="qtyPlus" aria-label="More"><svg><use href="#i-plus"/></svg></button></div>
+        <button class="btn btn--orange btn--block" id="addToCart">Add to cart · <span id="ctaPrice">KES 1,318</span></button>
+      </div>
+      <p class="stock"><span class="stock__dot"></span><span>Only <b id="stockLeft">23</b> bags left in this week's roast</span></p>
+      <div class="assure">
+        <span><svg><use href="#i-truck"/></svg>Ships in 48 hours</span>
+        <span><svg><use href="#i-shield"/></svg>30-day taste guarantee</span>
+        <span><svg><use href="#i-lock"/></svg>M-Pesa &amp; card checkout</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--sand">
+  <div class="wrap faq">
+    <div>
+      <h2>Good <span class="hl hl--mustard">questions.</span></h2>
+      <p class="muted">Still unsure? We answer every message within a day.</p>
+    </div>
+    <div class="faq__grid">
+      <details class="qa" open><summary>How fresh is the coffee?<i></i></summary><p>We roast after you order and ship within 48 hours. The roast date is printed on every bag.</p></details>
+      <details class="qa"><summary>Which grind should I choose?<i></i></summary><p>Whole bean if you own a grinder. Otherwise pick the method you brew with and we'll grind it to match.</p></details>
+      <details class="qa"><summary>What if I don't like the taste?<i></i></summary><p>Tell us within 30 days and we'll send a different roast or refund you. No need to return the bag.</p></details>
+      <details class="qa"><summary>Can I pause my subscription?<i></i></summary><p>Yes. Skip a delivery, change the frequency or cancel from your account in two clicks.</p></details>
+      <details class="qa"><summary>Where do you deliver?<i></i></summary><p>Nairobi in 24 hours, the rest of Kenya in 48 hours. East Africa shipping is coming soon.</p></details>
+      <details class="qa"><summary>How do I pay?<i></i></summary><p>M-Pesa, Visa and Mastercard. Subscriptions are charged on the day each bag is roasted.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <a href="#" class="logo logo--light"><span class="logo__dot"></span>MLIMA</a>
+      <p>Specialty coffee, roasted to order and delivered fresh.</p>
+    </div>
+    <div class="footer__cols">
+      <div><h5>Shop</h5><a href="#shop">All coffee</a><a href="#subscribe">Subscriptions</a><a href="#shop">Gift cards</a></div>
+      <div><h5>Learn</h5><a href="#brew">Brew guides</a><a href="#roastery">Our roastery</a><a href="#roastery">Sourcing</a></div>
+      <div><h5>Help</h5><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Contact</a></div>
+    </div>
+    <form class="newsletter" id="newsletter">
+      <h4>Get 15% off your first bag</h4>
+      <div class="newsletter__field"><input type="email" required placeholder="Your email address" aria-label="Email" /><button class="btn btn--mustard btn--sm">Join</button></div>
+    </form>
+  </div>
+  <div class="footer__word" aria-hidden="true">MLIMA</div>
+  <div class="wrap footer__bottom"><span>© <span id="year"></span> MLIMA Coffee Roasters</span><span>Privacy · Terms · Accessibility</span></div>
+</footer>
+
+<!-- Sticky mobile buy bar -->
+<div class="sticky-buy" id="stickyBuy">
+  <svg viewBox="0 0 220 320"><use href="#bag"/></svg>
+  <span><b>Sunrise Blend</b><small id="stickyMeta">340 g · Subscribe</small></span>
+  <button class="btn btn--orange btn--sm" id="stickyAdd">Add · <span id="stickyPrice">KES 1,318</span></button>
+</div>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="drawer__head"><h3>Your cart</h3><button class="icon-btn" id="closeCart" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="ship-bar"><p id="shipMsg"></p><div class="ship-bar__track"><i id="shipFill"></i></div></div>
+  <div class="drawer__items" id="cartItems"></div>
+  <div class="drawer__upsell" id="upsell">
+    <svg viewBox="0 0 220 320" style="--bag:#2f4f3e"><use href="#bag"/></svg>
+    <span><b>Add a 250 g Ridge Dark Roast</b><small>Pairs well · KES 1,200</small></span>
+    <button class="btn btn--dark btn--sm" id="addUpsell">+ Add</button>
+  </div>
+  <div class="drawer__foot">
+    <div class="drawer__total"><span>Subtotal</span><strong id="cartTotal">KES 0</strong></div>
+    <button class="btn btn--orange btn--block" id="checkout">Checkout securely <span class="btn__arrow"><svg><use href="#i-arrow"/></svg></span></button>
+    <small>M-Pesa, Visa &amp; Mastercard accepted</small>
+  </div>
+</aside>
+
+<!-- Quiz -->
+<div class="modal" id="quiz" hidden>
+  <div class="modal__box">
+    <button class="icon-btn modal__close" data-close-quiz aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <div class="quiz__progress"><i id="quizBar"></i></div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<!-- Checkout -->
+<div class="modal checkout" id="checkoutModal" hidden>
+  <div class="checkout__box">
+    <button class="icon-btn modal__close" data-close-checkout aria-label="Close"><svg><use href="#i-x"/></svg></button>
+
+    <ol class="steps-bar" id="stepsBar">
+      <li class="is-on"><span>1</span>Delivery</li>
+      <li><span>2</span>Payment</li>
+      <li><span>3</span>Done</li>
+    </ol>
+
+    <div class="checkout__grid">
+      <div class="checkout__main">
+
+        <!-- STEP 1: delivery -->
+        <form class="co-step" id="coDelivery" novalidate>
+          <h3>Where should we deliver?</h3>
+          <p class="muted co-sub">We deliver to your door anywhere in Kenya. Nairobi orders arrive within 24 hours.</p>
+
+          <button type="button" class="locate" id="useLocation">
+            <span class="locate__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            <span><b>Use my current location</b><small id="locateMsg">Pin your exact spot for the rider</small></span>
+          </button>
+          <div class="map" id="mapBox" hidden><iframe id="mapFrame" title="Your delivery location" loading="lazy"></iframe></div>
+
+          <div class="fields">
+            <label class="field"><span>Full name</span><input name="name" autocomplete="name" placeholder="e.g. Wanjiru Kamau" required /></label>
+            <label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX" required /></label>
+            <label class="field"><span>County</span>
+              <select name="county" required>
+                <option value="">Select county</option>
+                <option>Nairobi</option><option>Kiambu</option><option>Machakos</option><option>Kajiado</option>
+                <option>Mombasa</option><option>Kisumu</option><option>Nakuru</option><option>Uasin Gishu</option>
+                <option>Nyeri</option><option>Kirinyaga</option><option>Murang'a</option><option>Embu</option><option>Other</option>
+              </select>
+            </label>
+            <label class="field"><span>Town / estate</span><input name="area" placeholder="e.g. Kilimani" required /></label>
+            <label class="field field--wide"><span>Street, building &amp; house no.</span><input name="address" autocomplete="street-address" placeholder="e.g. Argwings Kodhek Rd, Sunrise Apts, B4" required /></label>
+            <label class="field field--wide"><span>Landmark / rider notes <em>(optional)</em></span><input name="notes" placeholder="e.g. Blue gate opposite the Total petrol station" /></label>
+          </div>
+
+          <div class="ship-opts" id="shipOpts">
+            <label class="ship-opt is-active"><input type="radio" name="speed" value="standard" checked /><span class="plan__radio"></span><span><b>Standard</b><small id="stdEta">24–48 hours</small></span><strong id="stdFee">KES 250</strong></label>
+            <label class="ship-opt" id="expressOpt"><input type="radio" name="speed" value="express" /><span class="plan__radio"></span><span><b>Express, same day</b><small>Order before 2pm · Nairobi only</small></span><strong>KES 450</strong></label>
+          </div>
+
+          <button class="btn btn--orange btn--block" type="submit">Continue to payment <span class="btn__arrow"><svg><use href="#i-arrow"/></svg></span></button>
+        </form>
+
+        <!-- STEP 2: payment -->
+        <form class="co-step" id="coPayment" hidden novalidate>
+          <button type="button" class="co-back" data-back>← Edit delivery</button>
+          <h3>How would you like to pay?</h3>
+          <div class="deliver-to" id="deliverTo"></div>
+
+          <div class="pay-opts">
+            <label class="pay-opt is-active"><input type="radio" name="pay" value="mpesa" checked /><span class="plan__radio"></span>
+              <span class="pay-opt__logo pay-opt__logo--mpesa">M-PESA</span><span><b>M-Pesa</b><small>We'll send a payment prompt to your phone</small></span></label>
+            <label class="pay-opt"><input type="radio" name="pay" value="cod" /><span class="plan__radio"></span>
+              <span class="pay-opt__logo">KES</span><span><b>Pay on delivery</b><small>M-Pesa or cash to the rider</small></span></label>
+          </div>
+          <label class="field" id="mpesaField"><span>M-Pesa number</span><input name="mpesa" type="tel" placeholder="07XX XXX XXX" /></label>
+
+          <button class="btn btn--orange btn--block" type="submit" id="payBtn">Pay KES 0</button>
+          <p class="co-secure"><svg><use href="#i-lock"/></svg>Secure checkout · Demo mode, no real money is charged</p>
+        </form>
+
+        <!-- STEP 2b: processing -->
+        <div class="co-step co-wait" id="coWait" hidden>
+          <div class="phone-anim"><div class="phone-anim__screen"><b>M-PESA</b><span id="stkText">Pay KES 0 to MLIMA COFFEE?</span><i>Enter PIN</i><em>••••</em></div></div>
+          <h3 id="waitTitle">Check your phone</h3>
+          <p class="muted" id="waitMsg">Enter your M-Pesa PIN to complete the payment.</p>
+          <div class="loader"><i></i></div>
+        </div>
+
+        <!-- STEP 3: success -->
+        <div class="co-step co-done" id="coDone" hidden>
+          <div class="done-badge"><svg><use href="#i-check"/></svg></div>
+          <span class="tag tag--mustard">Order confirmed</span>
+          <h3>Thank you, <span id="doneName"></span>! Your coffee is going in the roaster.</h3>
+          <p class="muted" id="doneMsg"></p>
+          <div class="receipt" id="receipt"></div>
+          <div class="track">
+            <div class="is-done"><i></i><b>Order placed</b><small>Just now</small></div>
+            <div class="is-now"><i></i><b>Roasting</b><small id="roastWhen"></small></div>
+            <div><i></i><b>Out for delivery</b><small id="outWhen"></small></div>
+            <div><i></i><b>At your door</b><small id="doorWhen"></small></div>
+          </div>
+          <button class="btn btn--dark btn--block" data-close-checkout>Back to the shop</button>
+        </div>
+      </div>
+
+      <!-- order summary -->
+      <aside class="co-summary" id="coSummary">
+        <h4>Your order</h4>
+        <div id="coItems"></div>
+        <div class="co-lines">
+          <div><span>Subtotal</span><span id="coSub">KES 0</span></div>
+          <div><span>Delivery</span><span id="coShip">KES 0</span></div>
+          <div class="co-total"><span>Total</span><strong id="coTotal">KES 0</strong></div>
+        </div>
+        <p class="co-guarantee"><svg><use href="#i-shield"/></svg>30-day taste guarantee on every bag</p>
+      </aside>
+    </div>
+  </div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
